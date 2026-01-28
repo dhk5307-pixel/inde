@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Manager Success Partner Activity</title>
+    <!-- Tailwind CSS (스타일링 프레임워크) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 아이콘 사용을 위한 Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 기본 폰트 설정 */
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #050505; /* 아주 어두운 블랙 배경 */
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* 배경 애니메이션 효과 (블루 & 퍼플 오브) */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            z-index: -1;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #3b82f6; /* 블루 */
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: #8b5cf6; /* 퍼플 */
+            bottom: -50px;
+            right: -50px;
+            animation-delay: 2s;
+        }
+
+        /* 둥둥 떠다니는 애니메이션 키프레임 */
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(20px, 30px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* 글래스모피즘 카드 스타일 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05); /* 반투명 배경 */
+            backdrop-filter: blur(16px); /* 흐림 효과 */
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1); /* 얇은 테두리 */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-radius: 20px; /* 둥근 모서리 */
+        }
+
+        /* 선택지 버튼 스타일 */
+        .option-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        .option-btn:hover {
+            background: rgba(59, 130, 246, 0.2); /* 호버 시 블루 틴트 */
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563; 
+            border-radius: 4px;
+        }
+
+        /* 화면 전환용 유틸리티 */
+        .hidden-screen {
+            display: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-4 relative">
+
+    <!-- 배경 오브 요소 -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- 헤더 영역 -->
+    <header class="w-full max-w-4xl flex justify-between items-center py-6 fade-in">
+        <div class="text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+            [런투컨설팅] Senior Manager Program
+        </div>
+        <div class="text-sm text-gray-400">
+            Success Partner Activity
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main id="app-container" class="w-full max-w-2xl flex-grow flex flex-col justify-center relative z-10">
+        
+        <!-- 1. 시작 화면 (Intro Screen) -->
+        <section id="start-screen" class="glass-panel p-10 text-center fade-in">
+            <div class="mb-6">
+                <i class="fa-solid fa-chess-knight text-5xl text-purple-400 mb-4"></i>
+                <h1 class="text-3xl font-bold mb-2">Senior Manager</h1>
+                <p class="text-gray-300 text-lg">Success Partner 기대역할 시뮬레이션</p>
+            </div>
+            
+            <div class="text-left bg-black/20 p-6 rounded-xl mb-8 border border-white/5">
+                <p class="mb-4 text-gray-300 leading-relaxed">
+                    시니어 매니저는 조직과 비즈니스를 연결하고, 팀의 성장을 이끄는 <strong>Success Partner</strong>입니다.<br><br>
+                    앞으로 주어지는 <strong>6가지 상황</strong>에서 시니어 매니저로서 가장 적절하다고 생각하는 행동을 선택해 주세요.
+                </p>
+                <ul class="text-sm text-gray-400 space-y-2 list-disc list-inside">
+                    <li>Business, People, Self를 종합적으로 고려하기</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 font-bold text-white text-lg hover:shadow-lg hover:shadow-blue-500/30 transition-all transform hover:scale-[1.02]">
+                시뮬레이션 시작하기
+            </button>
+        </section>
+
+        <!-- 2. 퀴즈 진행 화면 (Quiz Screen) -->
+        <section id="quiz-screen" class="glass-panel p-8 hidden-screen">
+            <!-- 진행 상태 바 -->
+            <div class="flex justify-between items-center mb-6 text-sm text-gray-400">
+                <span id="progress-text">Scenario 1 / 6</span>
+                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-purple-500 w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+
+            <!-- 카드 콘텐츠 -->
+            <div id="card-content" class="fade-in">
+                <!-- 자바스크립트로 동적 렌더링 됩니다 -->
+            </div>
+        </section>
+
+        <!-- 3. 결과 화면 (Result Screen) -->
+        <section id="result-screen" class="hidden-screen w-full">
+            <div class="text-center mb-10 fade-in">
+                <h2 class="text-3xl font-bold mb-2">나의 선택 결과 확인</h2>
+                <p class="text-gray-400">Success Partner 관점에서 나의 선택을 되돌아보세요.</p>
+            </div>
+
+            <div id="result-list" class="space-y-6">
+                <!-- 결과 아이템들이 여기에 추가됩니다 -->
+            </div>
+
+            <div class="mt-10 text-center pb-10">
+                <button onclick="restartQuiz()" class="px-8 py-3 rounded-full border border-gray-500 text-gray-300 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-rotate-right mr-2"></i> 다시 시작하기
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="w-full py-6 text-center text-xs text-gray-500 relative z-10">
+        © 2026 [런투컨설팅]. All Rights Reserved.
+    </footer>
+
+    <!-- 자바스크립트 로직 -->
+    <script>
+        // --- 데이터 정의 (시나리오 및 선택지) ---
+        // Success Partner 역량 기반 판단 근거 반영
+        // 모범 답안(Success Partner)은 isBest: true 속성을 가집니다.
+        const rawScenarioData = [
+            {
+                id: 1,
+                title: "비슷한 실수가 반복하는 상황",
+                context: "후배들이 업무 중, 유사한 유형의 실수를 각자 반복하고 있습니다. 매번 개인별로 수정하고 끝냅니다.",
+                options: [
+                    { text: "개별로 주의하라고 한다" },
+                    { text: "실수 사례를 공유한다" },
+                    { text: "공통 체크리스트나 기준을 만든다", isBest: true }
+                ],
+                intent: "팀 차원 예방: 실수를 개인의 문제가 아닌 프로세스의 문제로 봅니다. 공통 기준을 만들어 팀 전체의 전문성을 상향 평준화하고 재발을 방지하는 것이 리더의 역할입니다."
+            },
+            {
+                id: 2,
+                title: "일 잘하는 후배의 고충",
+                context: "팀에서 특정 업무를 A가 거의 혼자 담당하고 있습니다. A는 항상 기한을 맞추지만, 그 사람이 없으면 일이 멈춥니다.",
+                options: [
+                    { text: "내가 A를 도와준다" },
+                    { text: "A에게 더 잘해달라고 한다" },
+                    { text: "업무 방식과 노하우를 팀 차원으로 정리한다", isBest: true }
+                ],
+                intent: "팀 성과 구조화: 에이스 개인에게 의존하는 것은 지속 가능하지 않습니다. 개인의 노하우를 팀의 자산(Asset)으로 구조화하여 조직 전체의 강점으로 만들어야 합니다."
+            },
+            {
+                id: 3,
+                title: "비즈니스 방향과 팀 업무의 얼라인먼트",
+                context: "조직 전략은 '수익성 중심'으로 전환 중인데, 우리 팀은 기존 방식 그대로 업무를 하고 있습니다.",
+                options: [
+                    { text: "일단 기존 업무를 유지한다" },
+                    { text: "팀원들에게 전략 변화 내용을 공유한다" },
+                    { text: "전략 변화에 맞게 팀 업무 우선순위에 대해 상위리더와 논의한다", isBest: true }
+                ],
+                intent: "전략-업무 연결: 단순히 전략을 공유하는 것을 넘어, 팀의 업무 우선순위를 조직의 방향(수익성)과 일치(Align)시키기 위해 상위 리더와 주도적으로 조율해야 합니다."
+            },
+            {
+                id: 4,
+                title: "사업부에서 협업 요청",
+                context: "사업부에서 단기 지원 요청이 왔습니다. 하지만 우리 팀의 강점을 충분히 활용하지 못하는 단순 작업 위주입니다.",
+                options: [
+                    { text: "요청받은 대로 지원한다" },
+                    { text: "지원 범위를 최소화한다" },
+                    { text: "우리 팀이 더 큰 가치를 낼 수 있는 방식으로 협의한다", isBest: true }
+                ],
+                intent: "파트너 관점: 단순 수행자가 아닌 비즈니스 파트너로서 접근합니다. 우리 팀의 전문성을 활용해 비즈니스 임팩트를 극대화할 수 있는 더 나은 대안을 역제안합니다."
+            },
+            {
+                id: 5,
+                title: "후배 팀원의 성장 고민",
+                context: "성과가 좋은 팀원이 '지금 업무만 반복하는 느낌'이라며 성장 고민을 이야기합니다.",
+                options: [
+                    { text: "지금 역할에 집중하라고 한다" },
+                    { text: "외부 교육을 추천한다" },
+                    { text: "향후 역할과 성장 경로를 함께 설계한다", isBest: true }
+                ],
+                intent: "성장 설계자: 구성원의 성장은 조직의 미래입니다. 현재의 성과를 넘어 장기적인 커리어 비전을 함께 그리며 동기를 부여하는 것이 Success Partner의 역할입니다."
+            },
+            {
+                id: 6,
+                title: "팀 간 갈등",
+                context: "타 팀과 협업 중 우리 팀이 일방적으로 요구한다는 불만이 나왔습니다.",
+                options: [
+                    { text: "우리 팀 입장을 강하게 설명한다" },
+                    { text: "서로의 입장을 전달만 한다" },
+                    { text: "공동의 과제와 역할을 다시 정렬한다", isBest: true }
+                ],
+                intent: "관계 조정자: 부서 이기주의를 벗어나, '공동의 목표'를 중심으로 협력을 이끌어냅니다. 상호 존중을 바탕으로 역할을 재조정하여 시너지를 창출합니다."
+            }
+        ];
+
+        // --- 상태 변수 ---
+        let currentCardIndex = 0;
+        let userAnswers = []; // 사용자가 선택한 답변 저장
+        let activeScenarioData = []; // 셔플된 데이터가 저장될 변수
+
+        // --- DOM 요소 ---
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const cardContent = document.getElementById('card-content');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const resultList = document.getElementById('result-list');
+
+        // --- 기능 함수 ---
+        
+        // 배열 셔플 함수 (Fisher-Yates 알고리즘)
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // 1. 퀴즈 시작
+        function startQuiz() {
+            startScreen.classList.add('hidden-screen');
+            quizScreen.classList.remove('hidden-screen');
+            currentCardIndex = 0;
+            userAnswers = [];
+            
+            // 데이터 복사 및 옵션 셔플 (매번 순서가 바뀜)
+            activeScenarioData = rawScenarioData.map(item => ({
+                ...item,
+                options: shuffleArray(item.options)
+            }));
+
+            renderCard();
+        }
+
+        // 2. 카드 렌더링 (현재 인덱스에 맞는 질문 표시)
+        function renderCard() {
+            const data = activeScenarioData[currentCardIndex];
+            const labels = ['A', 'B', 'C']; // 화면 표시용 라벨
+            
+            // 진행률 업데이트
+            const progressPercent = ((currentCardIndex + 1) / activeScenarioData.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            progressText.innerText = `Scenario ${currentCardIndex + 1} / ${activeScenarioData.length}`;
+
+            // 카드 내용 생성 (페이드 인 애니메이션 적용)
+            cardContent.innerHTML = `
+                <div class="mb-6 fade-in">
+                    <div class="inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold mb-3 border border-blue-500/30">
+                        CARD ${data.id}
+                    </div>
+                    <h2 class="text-2xl font-bold mb-4">${data.title}</h2>
+                    <p class="text-gray-300 leading-relaxed bg-black/20 p-4 rounded-lg border border-white/5">
+                        ${data.context}
+                    </p>
+                </div>
+                
+                <div class="space-y-3 fade-in" style="animation-delay: 0.1s;">
+                    ${data.options.map((opt, index) => {
+                        const label = labels[index];
+                        return `
+                        <button onclick="selectAnswer('${label}', '${opt.text}', ${opt.isBest || false})" 
+                            class="option-btn w-full p-4 rounded-xl flex items-start group">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm font-bold mr-4 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                                ${label}
+                            </span>
+                            <span class="text-gray-200 group-hover:text-white pt-1 text-sm md:text-base">${opt.text}</span>
+                        </button>
+                    `}).join('')}
+                </div>
+            `;
+        }
+
+        // 3. 답변 선택 처리
+        function selectAnswer(selectedLabel, selectedText, isBest) {
+            // 답변 저장
+            userAnswers.push({
+                scenarioId: currentCardIndex,
+                selectedId: selectedLabel, // A, B, C (화면상 위치)
+                selectedText: selectedText,
+                isBest: isBest // 정답 여부
+            });
+
+            // 다음 카드로 이동 또는 결과 보기
+            if (currentCardIndex < activeScenarioData.length - 1) {
+                currentCardIndex++;
+                // 부드러운 전환을 위해 약간의 딜레이 후 렌더링
+                setTimeout(() => {
+                    renderCard();
+                }, 200);
+            } else {
+                showResults();
+            }
+        }
+
+        // 4. 결과 화면 표시
+        function showResults() {
+            quizScreen.classList.add('hidden-screen');
+            resultScreen.classList.remove('hidden-screen');
+
+            // 결과 리스트 생성
+            resultList.innerHTML = activeScenarioData.map((data, index) => {
+                const userAnswer = userAnswers[index];
+                const isBestChoice = userAnswer.isBest;
+                
+                // 해당 시나리오의 정답(Best) 옵션 찾기
+                const bestOption = data.options.find(opt => opt.isBest);
+                
+                return `
+                    <div class="glass-panel p-6 fade-in" style="animation-delay: ${index * 0.1}s;">
+                        <div class="flex items-center mb-3">
+                            <span class="text-xs font-bold text-gray-500 mr-2">CARD ${data.id}</span>
+                            <h3 class="text-lg font-bold text-white">${data.title}</h3>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <!-- 선택 및 정답 영역 -->
+                            <div class="flex flex-col gap-3">
+                                <!-- 사용자의 선택 -->
+                                <div class="bg-black/30 p-4 rounded-lg border ${isBestChoice ? 'border-blue-500/60 bg-blue-900/10' : 'border-gray-700'} h-full">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <p class="text-xs text-gray-400">나의 선택</p>
+                                        ${isBestChoice ? '<span class="text-xs font-bold text-blue-400"><i class="fa-solid fa-check mr-1"></i>Good Choice</span>' : ''}
+                                    </div>
+                                    <div class="flex items-start">
+                                        <span class="font-bold mr-2 ${isBestChoice ? 'text-blue-400' : 'text-gray-400'}">${userAnswer.selectedId}.</span>
+                                        <span class="text-sm text-gray-200">${userAnswer.selectedText}</span>
+                                    </div>
+                                </div>
+
+                                <!-- 바람직한 선택 (오답일 경우에만 표시) -->
+                                ${!isBestChoice ? `
+                                <div class="bg-blue-900/20 p-4 rounded-lg border border-blue-500/30">
+                                    <p class="text-xs text-blue-300 mb-2 font-bold"><i class="fa-solid fa-star mr-1"></i>바람직한 선택 (Best Practice)</p>
+                                    <div class="flex items-start">
+                                        <span class="text-sm text-gray-200">${bestOption.text}</span>
+                                    </div>
+                                </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- Success Partner 포인트 (의도) -->
+                            <div class="bg-gradient-to-br from-purple-900/20 to-blue-900/20 p-4 rounded-lg border border-purple-500/30 h-full">
+                                <div class="flex items-center mb-2">
+                                    <i class="fa-solid fa-lightbulb text-yellow-400 text-xs mr-2"></i>
+                                    <p class="text-xs text-purple-300 font-bold">Success Partner Point</p>
+                                </div>
+                                <p class="text-sm text-gray-200 leading-relaxed">
+                                    ${data.intent}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // 화면 최상단으로 스크롤 이동
+            window.scrollTo(0, 0);
+        }
+
+        // 5. 다시 시작하기
+        function restartQuiz() {
+            resultScreen.classList.add('hidden-screen');
+            startScreen.classList.remove('hidden-screen');
+            window.scrollTo(0, 0);
+        }
+
+    </script>
+</body>
+</html>
